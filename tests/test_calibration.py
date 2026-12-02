@@ -45,7 +45,7 @@ class TestStatsArtifacts:
                 for level, empirical_coverage in metrics[
                     "conformal_empirical_coverage"
                 ].items():
-                    assert abs(empirical_coverage - float(level)) < 0.03, (
+                    assert float(level) - 0.03 < empirical_coverage <= 1, (
                         f"{path.name}: coverage@{level} = {empirical_coverage}"
                     )
 

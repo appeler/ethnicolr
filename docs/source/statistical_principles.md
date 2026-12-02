@@ -97,12 +97,12 @@ estimate_wikipedia_full_name(df, "last", "first", conformal_coverage=0.90)
 For a model with a valid calibration artifact, this adds a `race_set` column:
 the smallest set of classes whose calibrated
 probability mass reaches the conformal quantile fitted on held-out data
-(split-conformal with adaptive prediction sets). The guarantee: *among names
-exchangeable with the calibration data, the true class falls inside the set
-at least 90% of the time*. Each stats file reports an empirical check
-(`conformal_empirical_coverage`). Valid shipped models are within 2 to 3
-percentage points of nominal. Set sizes adapt per name: unambiguous names get singletons,
-ambiguous names get honestly larger sets. Supported levels: 0.80, 0.90, 0.95.
+(split-conformal with adaptive prediction sets). The requested level targets marginal coverage under
+exchangeability. The stats file reports the weighted fraction of held-out
+evaluation rows whose observed label appears in the constructed set
+(`conformal_empirical_coverage`). Because the set includes the class that
+crosses the cutoff, observed coverage can substantially exceed the target.
+Supported levels are 0.80, 0.90, and 0.95.
 
 Fine print, stated plainly:
 
