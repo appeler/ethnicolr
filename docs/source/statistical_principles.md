@@ -106,12 +106,12 @@ Supported levels are 0.80, 0.90, and 0.95.
 
 Fine print, stated plainly:
 
-- Coverage is **marginal**. It is averaged over names and not guaranteed per
-  subgroup. Group-conditional coverage is reported in the model cards where
-  it deviates materially.
-- The guarantee assumes your names are **exchangeable with the calibration
-  distribution** (census sample, voter files, Wikipedia). Under distribution
-  shift, treat the level as approximate.
+- The model cards report coverage averaged across the evaluation population.
+  Coverage can differ across subgroups and in new populations.
+- The shipped procedure fits temperature and the set cutoff on the same
+  calibration rows. The independent evaluation half measures achieved
+  coverage. The usual finite-sample split-conformal guarantee requires a
+  scoring rule fixed before the conformal calibration step.
 - `conformal_coverage=` cannot be combined with `target_prior=` because
   reweighting invalidates the stored quantiles. It also cannot be combined
   with `uncertainty_level`.

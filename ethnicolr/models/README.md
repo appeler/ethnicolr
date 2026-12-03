@@ -64,8 +64,8 @@ Vocabulary is learned from training rows only. Florida and North Carolina split
 source rows before balancing, preventing the source overlap found in older
 artifacts.
 
-Temperature scaling and adaptive conformal prediction sets use separate halves
-of the held-out data. The statistics files report the calibration weighting,
+Temperature and conformal cutoffs are fitted on the calibration half of the
+held-out rows. Coverage is measured on the evaluation half. The statistics files report the calibration weighting,
 temperature, ECE, multiclass Brier score, observed coverage, and mean prediction
 set size.
 
