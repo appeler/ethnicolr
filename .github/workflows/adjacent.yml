@@ -1,0 +1,42 @@
+name: Adjacent repositories
+
+on:
+  schedule:
+    - cron: '23 5 * * 0'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: adjacent-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Refresh related repositories
+        id: adjacent
+        uses: gojiplus/adjacent@374383b176c74992693f775482df95a1122cc010 # v2.1
+        with:
+          token: ${{ github.token }}
+
+      - name: Commit README changes
+        if: steps.adjacent.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md
+          git commit -m 'Refresh adjacent repositories'
+          gh auth setup-git
+          git push origin "HEAD:$GITHUB_REF_NAME"
