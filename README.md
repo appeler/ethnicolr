@@ -267,9 +267,16 @@ are welcome. Participants must follow the
 
 Ethnicolr is released under the [MIT License](https://opensource.org/license/mit).
 
-## Related packages
+<!-- adjacent:start -->
 
-- [ethnicolr2](https://github.com/appeler/ethnicolr2)
-- [naampy](https://github.com/appeler/naampy)
-- [nc_race_ethnicity](https://github.com/appeler/nc_race_ethnicity)
-- [parsernaam](https://github.com/appeler/parsernaam)
+## 🔗 Adjacent Repositories
+
+- [appeler/ethnicolr2](https://github.com/appeler/ethnicolr2) — Maintenance-only preservation of legacy name-based race and ethnicity models. Use appeler/ethnicolr for new projects.
+- [appeler/ethnicolor](https://github.com/appeler/ethnicolor) — Race and Ethnicity based on name using data from census, voter reg. files, etc.
+- [appeler/naampy](https://github.com/appeler/naampy) — Infer Sociodemographic Characteristics from Names Using Indian Electoral Rolls
+- [appeler/instate](https://github.com/appeler/instate) — instate: predict the state of residence from last name using the indian electoral rolls
+- [appeler/pranaam](https://github.com/appeler/pranaam) — pranaam: predict religion based on name
+
+_Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
+
+<!-- adjacent:end -->
