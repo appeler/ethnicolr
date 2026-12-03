@@ -18,7 +18,7 @@ access to services.
 
 ## Install
 
-Ethnicolr supports Python 3.11 through 3.14.
+Ethnicolr requires Python 3.13 or later. CI tests Python 3.13 and 3.14.
 
 ```bash
 pip install ethnicolr
@@ -134,7 +134,7 @@ inputs with no learned features abstain. Their target probabilities and labels
 remain missing. Ethnicolr does not silently map unsupported inputs to a default
 class distribution.
 
-See the [inference contract](docs/source/inference_contract.md) for invariants
+See the [inference contract](https://appeler.github.io/ethnicolr/inference_contract.html) for invariants
 and the shared abstention vocabulary.
 
 ## Uncertainty and calibration
@@ -148,10 +148,10 @@ Ethnicolr distinguishes three different operations:
 3. Conformal prediction sets target marginal coverage for names exchangeable
    with a model's calibration data.
 
-The [statistical principles](docs/source/statistical_principles.md) explain
+The [statistical principles](https://appeler.github.io/ethnicolr/statistical_principles.html) explain
 calibration, target-prior adjustment, conformal sets, evaluation weighting,
 and the first-name/last-name independence assumption. The
-[model cards](docs/source/model_cards.md) report model-specific evidence.
+[model cards](https://appeler.github.io/ethnicolr/model_cards.html) report model-specific evidence.
 
 ## Current model evidence
 
@@ -250,9 +250,9 @@ make build
 
 The full documentation includes:
 
-- [inference result contract](docs/source/inference_contract.md)
-- [statistical principles](docs/source/statistical_principles.md)
-- [model cards and reliability diagrams](docs/source/model_cards.md)
+- [inference result contract](https://appeler.github.io/ethnicolr/inference_contract.html)
+- [statistical principles](https://appeler.github.io/ethnicolr/statistical_principles.html)
+- [model cards and reliability diagrams](https://appeler.github.io/ethnicolr/model_cards.html)
 
 The Sphinx site includes this README directly so installation and API examples
 have one maintained source.

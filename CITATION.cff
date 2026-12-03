@@ -6,6 +6,6 @@ authors:
   - family-names: "Sood"
     given-names: "Gaurav"
 title: "Ethnicolr: Name-pattern estimates from names"
-version: 2.0.0
-date-released: 2026-08-17
+version: 2.1.0
+date-released: 2026-12-02
 url: "https://github.com/appeler/ethnicolr"

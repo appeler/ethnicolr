@@ -5,17 +5,17 @@ calibration and conformal artifacts, produced by
 `scripts/model-training/calibrate_model.py` on the model's held-out data.
 Methodology: see [Statistical principles](statistical_principles.md).
 
-| Model | Classes | Top-1 | Top-3 | Observed 90% coverage | Mean set size |
+| Model | Classes | Top-1 | Top-3 | Observed coverage at 90% target | Mean set size |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Census 2000 surname | 4 | 0.833 | 0.993 | 0.898 | 2.7 |
-| Census 2010 surname | 4 | 0.808 | 0.984 | 0.898 | 2.8 |
-| Census 2020 surname | 4 | 0.807 | 0.988 | 0.901 | 2.7 |
-| Florida voter surname | 5 | 0.588 | 0.947 | 0.900 | 3.9 |
-| Florida voter full name | 5 | 0.677 | 0.948 | 0.900 | 3.6 |
-| North Carolina voter full name | 12 | 0.425 | 0.896 | 0.903 | 4.7 |
-| Wikipedia/Wikidata surname | 13 | 0.775 | 0.907 | 0.901 | 8.1 |
-| Wikipedia/Wikidata full name | 13 | 0.863 | 0.954 | 0.901 | 8.0 |
-| Wikipedia/Wikidata origin | 90 | 0.626 | 0.809 | 0.900 | 24.4 |
+| Census 2000 surname | 4 | 0.833 | 0.993 | 0.990 | 2.7 |
+| Census 2010 surname | 4 | 0.808 | 0.984 | 0.988 | 2.8 |
+| Census 2020 surname | 4 | 0.807 | 0.988 | 0.984 | 2.7 |
+| Florida voter surname | 5 | 0.588 | 0.947 | 0.979 | 3.9 |
+| Florida voter full name | 5 | 0.677 | 0.948 | 0.978 | 3.6 |
+| North Carolina voter full name | 12 | 0.425 | 0.896 | 0.957 | 4.7 |
+| Wikipedia/Wikidata surname | 13 | 0.775 | 0.907 | 0.994 | 8.1 |
+| Wikipedia/Wikidata full name | 13 | 0.863 | 0.954 | 0.998 | 8.0 |
+| Wikipedia/Wikidata origin | 90 | 0.626 | 0.809 | 0.990 | 24.4 |
 
 Florida and North Carolina were retrained for 2.0 after an audit found source
 overlap in the earlier evaluation splits. The new artifacts split source rows
@@ -26,9 +26,11 @@ Each JSON artifact contains the complete calibration record, including ECE,
 Brier score, temperature, all supported coverage levels, and reliability bins.
 The table keeps only the quantities most useful for choosing an estimator.
 
-Set sizes show how much ambiguity remains. A Census estimate needs about 2.7
-of 4 classes for 90% coverage; the 90-country origin model needs about 24.
-Last names do not identify fine-grained classes.
+At the 90% target, the Florida surname model returns 3.9 of five labels on
+average and includes the recorded label for 97.9% of held-out evaluation rows.
+The set includes the label that brings cumulative probability up to or past the
+cutoff. Earlier cards counted labels only through the last cumulative sum at
+or below the cutoff and understated coverage.
 
 ## Dictionary estimators
 

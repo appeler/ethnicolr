@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-02
+
+### Fixed
+- Coverage and mean set size now describe the same prediction sets. Evaluation
+  previously counted a miss when the observed label pushed cumulative
+  probability past the cutoff, even though inference included that label.
+  For the Florida surname model at the 90% target, held-out coverage was
+  97.937%. Version 2.0.0 reported 89.987%. The nine models keep the same
+  weights, temperatures, and cutoffs. Their reported bundle revisions change
+  because those revisions include the corrected statistics.
+
+### Installation
+- Python 3.13 or later is required. Version 2.0.0 remains available for Python
+  3.11 and 3.12. The release supports pandas 3.1.
+
 ### Changed
 - `lookup_census_first_name` now rejects an `uncertainty_level` outside (0, 1)
   with "uncertainty_level must be strictly between 0 and 1", the message the

@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "ethnicolr"
-version = "2.0.0"
+version = "2.1.0"
 description = "Name-pattern estimates with calibrated probabilities and explicit abstention"
 readme = "README.md"
 requires-python = ">=3.13"
