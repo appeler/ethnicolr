@@ -34,6 +34,28 @@ Census and voter-file lookup tables remain in the wheel.
 
 ## Quick start
 
+### Look up U.S. Census surnames offline
+
+To check how many surnames in a dataset appear in the 2020 Census table,
+use the bundled lookup. It works without downloading model weights.
+
+```python
+import pandas as pd
+
+from ethnicolr import lookup_census_surname
+
+names = pd.DataFrame({"surname": ["Smith", "Garcia", "Examplezzzzz"]})
+rows = lookup_census_surname(names, surname_column="surname", year=2020)
+print(rows["scored"].tolist())
+# [True, True, False]
+```
+
+The third surname is invented to show a missing match. Keep these rows when
+reporting coverage. A match gives you proportions for a surname in the
+reference population. It cannot establish an individual's identity.
+
+### Combine first and last names
+
 ```python
 import pandas as pd
 
