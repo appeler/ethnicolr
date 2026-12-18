@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "ethnicolr"
 version = "2.1.0"
-description = "Name-pattern estimates with calibrated probabilities and explicit abstention"
+description = "Estimate race and ethnicity patterns associated with names in Python, using Census, voter-file and Wikipedia models"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
@@ -52,6 +52,7 @@ dependencies = [
 "Bug Reports" = "https://github.com/appeler/ethnicolr/issues"
 "Documentation" = "https://appeler.github.io/ethnicolr/"
 "Source Code" = "https://github.com/appeler/ethnicolr"
+Changelog = "https://github.com/appeler/ethnicolr/blob/master/CHANGELOG.md"
 
 [project.scripts]
 ethnicolr = "ethnicolr.cli:cli"
