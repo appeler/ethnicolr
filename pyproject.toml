@@ -49,7 +49,7 @@ dependencies = [
 
 [project.urls]
 "Homepage" = "https://github.com/appeler/ethnicolr"
-"Bug Reports" = "https://github.com/appeler/ethnicolr/issues"
+Issues = "https://github.com/appeler/ethnicolr/issues"
 "Documentation" = "https://appeler.github.io/ethnicolr/"
 "Source Code" = "https://github.com/appeler/ethnicolr"
 Changelog = "https://github.com/appeler/ethnicolr/blob/master/CHANGELOG.md"
