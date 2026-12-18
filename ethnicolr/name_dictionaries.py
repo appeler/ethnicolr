@@ -341,6 +341,47 @@ def lookup_census_first_name(
     return result
 
 
+def _dictionary_estimates(
+    surname_probabilities: np.ndarray,
+    first_name_probabilities: np.ndarray,
+    surname_in_dictionary: np.ndarray,
+    first_name_in_dictionary: np.ndarray,
+    prior: np.ndarray,
+    category_count: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Estimate categories for rows whose surname is in the dictionary.
+
+    Args:
+        surname_probabilities: Category probabilities by surname, one row per
+            input name, NaN where the surname is not in the dictionary.
+        first_name_probabilities: The same for first names.
+        surname_in_dictionary: Whether each surname is in the dictionary.
+        first_name_in_dictionary: Whether each first name is in the dictionary.
+        prior: Population share of each category.
+        category_count: Number of categories in the result.
+
+    Returns:
+        Category probabilities (NaN for rows left to other paths) and the
+        evidence each row's estimate rests on (None where not yet set).
+    """
+    row_count = len(surname_probabilities)
+    category_probabilities = np.full((row_count, category_count), np.nan)
+    evidence_basis = np.empty(row_count, dtype=object)
+    both_names_in_dictionary = surname_in_dictionary & first_name_in_dictionary
+    category_probabilities[both_names_in_dictionary] = _combine_name_probabilities(
+        surname_probabilities[both_names_in_dictionary],
+        first_name_probabilities[both_names_in_dictionary],
+        prior,
+    )
+    evidence_basis[both_names_in_dictionary] = "first-name-and-surname-dictionaries"
+    only_surname_in_dictionary = surname_in_dictionary & ~first_name_in_dictionary
+    category_probabilities[only_surname_in_dictionary] = surname_probabilities[
+        only_surname_in_dictionary
+    ]
+    evidence_basis[only_surname_in_dictionary] = "surname-dictionary"
+    return category_probabilities, evidence_basis
+
+
 def _combine_name_probabilities(
     surname_probabilities: np.ndarray,
     first_name_probabilities: np.ndarray,
@@ -444,23 +485,16 @@ def estimate_census_full_name(
         .to_numpy()
     )
 
-    row_count = len(result)
-    category_probabilities = np.full((row_count, len(CENSUS_CATEGORIES)), np.nan)
-    evidence_basis = np.empty(row_count, dtype=object)
-
     # Dictionary paths (six categories)
-    both_names_in_dictionary = surname_in_dictionary & first_name_in_dictionary
-    category_probabilities[both_names_in_dictionary] = _combine_name_probabilities(
-        surname_probabilities[both_names_in_dictionary],
-        first_name_probabilities[both_names_in_dictionary],
+    row_count = len(result)
+    category_probabilities, evidence_basis = _dictionary_estimates(
+        surname_probabilities,
+        first_name_probabilities,
+        surname_in_dictionary,
+        first_name_in_dictionary,
         census_population_prior,
+        len(CENSUS_CATEGORIES),
     )
-    evidence_basis[both_names_in_dictionary] = "first-name-and-surname-dictionaries"
-    only_surname_in_dictionary = surname_in_dictionary & ~first_name_in_dictionary
-    category_probabilities[only_surname_in_dictionary] = surname_probabilities[
-        only_surname_in_dictionary
-    ]
-    evidence_basis[only_surname_in_dictionary] = "surname-dictionary"
 
     # Surname-model fallback for out-of-dictionary surnames (four categories)
     surname_not_in_dictionary = ~surname_in_dictionary
@@ -694,22 +728,14 @@ def estimate_voter_file_full_name(
     surname_in_dictionary = ~np.isnan(surname_probabilities[:, 0])
     first_name_in_dictionary = ~np.isnan(first_name_probabilities[:, 0])
 
-    row_count = len(result)
-    category_probabilities = np.full((row_count, len(VOTER_FILE_CATEGORIES)), np.nan)
-    evidence_basis = np.empty(row_count, dtype=object)
-
-    both_names_in_dictionary = surname_in_dictionary & first_name_in_dictionary
-    category_probabilities[both_names_in_dictionary] = _combine_name_probabilities(
-        surname_probabilities[both_names_in_dictionary],
-        first_name_probabilities[both_names_in_dictionary],
+    category_probabilities, evidence_basis = _dictionary_estimates(
+        surname_probabilities,
+        first_name_probabilities,
+        surname_in_dictionary,
+        first_name_in_dictionary,
         reference_prior,
+        len(VOTER_FILE_CATEGORIES),
     )
-    evidence_basis[both_names_in_dictionary] = "first-name-and-surname-dictionaries"
-    only_surname_in_dictionary = surname_in_dictionary & ~first_name_in_dictionary
-    category_probabilities[only_surname_in_dictionary] = surname_probabilities[
-        only_surname_in_dictionary
-    ]
-    evidence_basis[only_surname_in_dictionary] = "surname-dictionary"
     only_first_name_in_dictionary = first_name_in_dictionary & ~surname_in_dictionary
     category_probabilities[only_first_name_in_dictionary] = first_name_probabilities[
         only_first_name_in_dictionary
