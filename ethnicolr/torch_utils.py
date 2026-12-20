@@ -83,7 +83,18 @@ class CharacterNgramLSTM(nn.Module):
     def forward(self, input_sequences: torch.Tensor) -> torch.Tensor:
         """Return category logits for a batch of encoded name sequences."""
         embedded = self.embedding(input_sequences)
-        _, (hidden, _) = self.lstm(embedded)
+        # torch 2.16 on Apple Silicon routes CPU LSTMs through oneDNN, which
+        # fails on a batch of one with gradients off ("could not create a
+        # primitive"): https://github.com/pytorch/pytorch/issues/210121.
+        # The native kernel is what torch 2.15 used on these machines.
+        # The flags() context manager is avoided because it also resets
+        # oneDNN's TF32 setting and warns on every call.
+        mkldnn_enabled = torch.backends.mkldnn.enabled
+        torch.backends.mkldnn.enabled = False
+        try:
+            _, (hidden, _) = self.lstm(embedded)
+        finally:
+            torch.backends.mkldnn.enabled = mkldnn_enabled
         hidden = self.dropout(hidden.squeeze(0))
         return self.output_layer(hidden)
 
