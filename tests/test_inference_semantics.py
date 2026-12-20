@@ -228,3 +228,26 @@ def test_artifact_revision_covers_the_full_bundle(tmp_path) -> None:
     vocab.write_bytes(b"vocab-v2")
 
     assert artifact_revision(weights, vocab) != first
+
+
+def test_mc_dropout_leaves_the_shared_model_in_eval_mode() -> None:
+    # Other threads predict with the cached model while dropout samples run.
+    from ethnicolr.neural_name_model import NeuralNameModel
+
+    data = pd.DataFrame({"last": ["Smith"]})
+    estimate_wikipedia_surname(data, "last")
+    models = [r["model"] for r in NeuralNameModel._model_cache.values()]
+    seen: list[bool] = []
+    handles = [
+        m.lstm.register_forward_pre_hook(
+            lambda *_: seen.append(any(m.training for m in models))
+        )
+        for m in models
+    ]
+    try:
+        estimate_wikipedia_surname(data, "last", uncertainty_level=0.9, mc_iterations=3)
+    finally:
+        for handle in handles:
+            handle.remove()
+    assert seen
+    assert not any(seen)

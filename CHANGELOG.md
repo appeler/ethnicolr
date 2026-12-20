@@ -14,8 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   through oneDNN, which fails on a batch of one
   ([pytorch#210121](https://github.com/pytorch/pytorch/issues/210121)); a single row is
   now scored as two copies, which avoids that kernel without touching torch's
-  process-wide backend settings.
-  Estimates are unchanged.
+  process-wide backend settings. Only the LSTM sees the copy, so seeded
+  MC-dropout estimates match 2.1.0 to within float rounding (about 1e-7).
+- MC-dropout uncertainty estimates run on a private copy of the model. They
+  used to switch the shared cached model into training mode, so an ordinary
+  prediction made by another thread at the same time also got dropout (a
+  1.6-point change in one test).
 
 ## [2.1.0] - 2026-12-02
 

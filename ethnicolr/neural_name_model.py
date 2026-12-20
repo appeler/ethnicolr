@@ -1,5 +1,6 @@
 """Shared neural inference for the character n-gram name models."""
 
+import copy
 import json
 import logging
 from itertools import chain
@@ -352,20 +353,20 @@ class NeuralNameModel:
                 None, index=data.index, dtype="object"
             )
             if scored_rows.any():
-                model.train()
-                try:
-                    with torch.no_grad():
-                        sampled_probabilities = np.stack(
-                            [
-                                torch.softmax(model(input_tensor) / temperature, dim=1)
-                                .cpu()
-                                .numpy()
-                                for _ in range(mc_iterations)
-                            ],
-                            axis=0,
-                        )
-                finally:
-                    model.eval()
+                # Dropout runs on a private copy: switching the cached model
+                # to training mode would add dropout to ordinary predictions
+                # that other threads make with it meanwhile.
+                sampler = copy.deepcopy(model).train()
+                with torch.no_grad():
+                    sampled_probabilities = np.stack(
+                        [
+                            torch.softmax(sampler(input_tensor) / temperature, dim=1)
+                            .cpu()
+                            .numpy()
+                            for _ in range(mc_iterations)
+                        ],
+                        axis=0,
+                    )
 
                 mean_probabilities = sampled_probabilities.mean(axis=0)
                 probability_standard_deviation = sampled_probabilities.std(
