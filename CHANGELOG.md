@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-19
+
+### Changed
+
+- PyPI metadata describes the package by its task, labels the issue tracker
+  link `Issues` (was `Bug Reports`), and adds a changelog link.
+- Internal: the full-name estimator's dictionary step is one shared helper
+  instead of two copies. Estimates are unchanged from 2.1.0.
+
 ### Fixed
 
 - Scoring one name with a model no longer fails on Apple Silicon with
