@@ -33,3 +33,18 @@ class TestCharacterNgramLSTM:
             batch = model(names)
         assert one.shape == (1, 4)
         torch.testing.assert_close(one, batch[:1])
+
+    def test_scoring_leaves_torch_backend_flags_alone(self):
+        # The flag is process-wide; toggling it raced with other threads.
+        torch.manual_seed(0)
+        model = CharacterNgramLSTM(vocabulary_size=50, category_count=4).eval()
+        seen = []
+        model.lstm.register_forward_pre_hook(
+            lambda *_: seen.append(torch.backends.mkldnn.enabled)
+        )
+        before = torch.backends.mkldnn.enabled
+        with torch.no_grad():
+            model(torch.randint(1, 50, (1, 12)))
+        assert seen
+        assert all(flag == before for flag in seen)
+        assert torch.backends.mkldnn.enabled == before
