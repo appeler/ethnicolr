@@ -1,4 +1,4 @@
-# ethnicolr
+# ethnicolr: race and ethnicity patterns in names, from Census, voter-file and Wikipedia data
 
 [![CI](https://github.com/appeler/ethnicolr/actions/workflows/ci.yml/badge.svg)](https://github.com/appeler/ethnicolr/actions/workflows/ci.yml)
 [![PyPI version](https://img.shields.io/pypi/v/ethnicolr.svg)](https://pypi.org/project/ethnicolr/)
