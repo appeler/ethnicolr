@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -461,6 +461,7 @@ dependencies = [
     { name = "huggingface-hub" },
     { name = "numpy" },
     { name = "pandas" },
+    { name = "pratfall" },
     { name = "pyarrow" },
     { name = "torch" },
 ]
@@ -502,6 +503,7 @@ requires-dist = [
     { name = "huggingface-hub", specifier = ">=1.27.0" },
     { name = "numpy", specifier = ">=1.26.0" },
     { name = "pandas", specifier = ">=2.2.0" },
+    { name = "pratfall", git = "https://github.com/gojiplus/pratfall?rev=main" },
     { name = "pyarrow", specifier = ">=25.0.0" },
     { name = "torch", specifier = ">=2.0.0" },
 ]
@@ -1218,6 +1220,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/f9/e2/3e91f31a7d2b083fe
 wheels = [
     { url = "https://files.pythonhosted.org/packages/54/20/4d324d65cc6d9205fabedc306948156824eb9f0ee1633355a8f7ec5c66bf/pluggy-1.6.0-py3-none-any.whl", hash = "sha256:e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746", size = 20538, upload-time = "2025-05-15T12:30:06.134Z" },
 ]
+
+[[package]]
+name = "pratfall"
+version = "0.1.0"
+source = { git = "https://github.com/gojiplus/pratfall?rev=main#e0a528d564bda5102a39102470ea78bca48e95c4" }
 
 [[package]]
 name = "pre-commit"

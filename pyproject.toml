@@ -93,7 +93,7 @@ training = [
 [tool.uv]
 
 [tool.uv.sources]
-pratfall = { path = "../../gojiplus/pratfall", editable = true }
+pratfall = { git = "https://github.com/gojiplus/pratfall", rev = "main" }
 
 [tool.uv.build-backend]
 module-root = ""
