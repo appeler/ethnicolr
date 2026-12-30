@@ -46,6 +46,7 @@ dependencies = [
   "huggingface_hub>=1.27.0",
   "pyarrow>=25.0.0",
   "torch>=2.0.0",
+  "pratfall>=0.1.0",
 ]
 
 [project.urls]
@@ -90,6 +91,9 @@ training = [
 ]
 
 [tool.uv]
+
+[tool.uv.sources]
+pratfall = { path = "../../gojiplus/pratfall", editable = true }
 
 [tool.uv.build-backend]
 module-root = ""
