@@ -114,6 +114,40 @@ Without an interactive terminal, `feedback` simply returns the report.
 Use `report = ethnicolr.feedback("Every prediction was zero.")` and
 `print(report.to_markdown())` to inspect it locally.
 
+### Optional crash counts
+
+Counting is off by default. It operates separately from GitHub issues.
+After an unexpected internal exception, inspect the destination, current
+setting and latest pending event in the same Python session.
+
+```python
+print(ethnicolr.crash_reporting())
+```
+
+| Call | Effect |
+| --- | --- |
+| `ethnicolr.crash_reporting("once")` | Attempt to send the pending event once. No change to future reporting. |
+| `ethnicolr.crash_reporting("always")` | Save consent for future internal errors. Earlier events stay local. |
+| `ethnicolr.crash_reporting("off")` | Clear the pending event and remove saved consent. |
+
+Each event contains the schema number, Ethnicolr version, operation,
+error category and a fingerprint that groups failures at the same code
+location. The fingerprint is a hash of the package name and version,
+exception class and source location. The event omits names, usernames,
+messages, input data, column names and tracebacks. Cloudflare sees network
+metadata such as the sending IP address. The client makes one HTTPS attempt
+with a one-second socket timeout. A one-time attempt returns `sent=True`
+on acknowledgment, `False` on failure or `None` if nothing was attempted.
+
+Only the latest unsent event stays in memory. A one-time attempt consumes
+it, even if delivery fails. The file
+`~/.config/ethnicolr/crash-reporting.json` records consent for the displayed
+destination and schema. A change to either requires fresh consent.
+`ETHNICOLR_CRASH_REPORTING=always` or `off` overrides saved settings.
+While set, this variable prevents saving new consent. Any value other
+than `always` blocks all sends, including one-time sends. Unset it to
+return to your saved preference.
+
 ## Public API
 
 Use `lookup_*` when a function returns published table values. Use

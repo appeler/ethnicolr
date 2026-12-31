@@ -22,7 +22,8 @@ coverage, the warnings-as-errors Sphinx build, and the distribution build.
 ## Public API
 
 The feedback helper `ethnicolr.feedback(message)` uses the shared reporter
-to preview a GitHub issue. Public inference functions use two verbs:
+to preview a GitHub issue. Keep the optional `crash_reporting` counter
+separate and off by default. Public inference functions use two verbs:
 
 - `lookup_*` returns values from a published name table.
 - `estimate_*` combines evidence or runs a statistical model.

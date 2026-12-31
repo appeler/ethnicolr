@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from ._reporting import crash_reporting
 from ._reporting import reporter as _reporter
 from .api import (
     estimate_census_full_name,
@@ -20,6 +21,7 @@ from .api import (
 feedback = _reporter.feedback
 
 __all__ = [
+    "crash_reporting",
     "estimate_census_full_name",
     "estimate_census_surname",
     "estimate_florida_voter_full_name",
