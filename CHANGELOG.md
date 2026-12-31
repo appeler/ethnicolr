@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-30
+
+### Added
+
+- Review unexpected results with `ethnicolr.feedback(message)` and open a
+  draft on the public GitHub issue tracker. Unexpected internal errors
+  also print links to search for or report a bug.
+- Preview the last pending internal crash with `ethnicolr.crash_reporting()`.
+  Counting is off by default. Send once or opt in to future crash counts.
+
 ## [2.1.1] - 2026-12-19
 
 ### Changed

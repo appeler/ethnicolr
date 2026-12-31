@@ -21,7 +21,9 @@ coverage, the warnings-as-errors Sphinx build, and the distribution build.
 
 ## Public API
 
-Public functions use two verbs:
+The feedback helper `ethnicolr.feedback(message)` uses the shared reporter
+to preview a GitHub issue. Keep the optional `crash_reporting` counter
+separate and off by default. Public inference functions use two verbs:
 
 - `lookup_*` returns values from a published name table.
 - `estimate_*` combines evidence or runs a statistical model.
@@ -30,7 +32,7 @@ Required DataFrame and column arguments may be positional. Optional arguments
 are keyword-only. Use `data`, `surname_column`, and `first_name_column`; do not
 introduce abbreviated variants. There are no backward-compatibility aliases.
 
-Every public result follows inference contract 1.0 in
+Every inference result follows inference contract 1.0 in
 `docs/source/inference_contract.md`. Probabilities use the 0 to 1 scale.
 Unsupported inputs abstain instead of receiving a default distribution.
 

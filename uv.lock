@@ -424,13 +424,14 @@ wheels = [
 
 [[package]]
 name = "ethnicolr"
-version = "2.1.1"
+version = "2.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
     { name = "huggingface-hub" },
     { name = "numpy" },
     { name = "pandas" },
+    { name = "pratfall" },
     { name = "pyarrow" },
     { name = "torch" },
 ]
@@ -472,6 +473,7 @@ requires-dist = [
     { name = "huggingface-hub", specifier = ">=1.27.0" },
     { name = "numpy", specifier = ">=2.1.0" },
     { name = "pandas", specifier = ">=2.2.3" },
+    { name = "pratfall", specifier = ">=0.2.0" },
     { name = "pyarrow", specifier = ">=25.0.0" },
     { name = "torch", specifier = ">=2.5.0" },
 ]
@@ -1204,6 +1206,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz", hash = "sha256:d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8", size = 123304, upload-time = "2026-10-15T09:50:58.343Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl", hash = "sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec", size = 27082, upload-time = "2026-10-15T09:50:56.808Z" },
+]
+
+[[package]]
+name = "pratfall"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/fd/05/e71696ffd68e71bc3c18aa9b93382aff935a8651af2406d3c4a48fd55d62/pratfall-0.2.0.tar.gz", hash = "sha256:7f848661db99988c84d6cbed2a4d773757ccc6bb955bfed7db29431268734b6d", size = 12778, upload-time = "2026-12-31T00:25:49.7Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/bf/ca/2177e945136f23633a7f8738acc59ed05406d2264394c81a80cd80637ec0/pratfall-0.2.0-py3-none-any.whl", hash = "sha256:906979347dc0d6abb11e604004e8342b64ec848a69c65c524c1f2a3dbc54bc04", size = 13746, upload-time = "2026-12-31T00:25:48.712Z" },
 ]
 
 [[package]]
