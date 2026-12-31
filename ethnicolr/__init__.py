@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from ._reporting import reporter as _reporter
 from .api import (
     estimate_census_full_name,
     estimate_census_surname,
@@ -16,6 +17,8 @@ from .api import (
     lookup_census_surname,
 )
 
+feedback = _reporter.feedback
+
 __all__ = [
     "estimate_census_full_name",
     "estimate_census_surname",
@@ -26,6 +29,7 @@ __all__ = [
     "estimate_wikipedia_full_name",
     "estimate_wikipedia_origin",
     "estimate_wikipedia_surname",
+    "feedback",
     "lookup_census_first_name",
     "lookup_census_surname",
 ]

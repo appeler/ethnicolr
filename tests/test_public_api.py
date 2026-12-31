@@ -8,6 +8,7 @@ import pytest
 
 import ethnicolr
 
+INFERENCE_FUNCTIONS = [name for name in ethnicolr.__all__ if name != "feedback"]
 COMMON_COLUMN_ARGUMENTS = {"data", "surname_column", "first_name_column"}
 OLD_PUBLIC_NAMES = {
     "census_fn",
@@ -27,12 +28,15 @@ OLD_PUBLIC_NAMES = {
 
 
 def test_public_function_family_uses_consistent_verbs() -> None:
-    assert all(name.startswith(("estimate_", "lookup_")) for name in ethnicolr.__all__)
+    assert "feedback" in ethnicolr.__all__
+    assert all(
+        name.startswith(("estimate_", "lookup_")) for name in INFERENCE_FUNCTIONS
+    )
     assert OLD_PUBLIC_NAMES.isdisjoint(ethnicolr.__all__)
     assert all(not hasattr(ethnicolr, name) for name in OLD_PUBLIC_NAMES)
 
 
-@pytest.mark.parametrize("function_name", ethnicolr.__all__)
+@pytest.mark.parametrize("function_name", INFERENCE_FUNCTIONS)
 def test_public_functions_use_explicit_column_arguments(function_name: str) -> None:
     parameters = inspect.signature(getattr(ethnicolr, function_name)).parameters
 

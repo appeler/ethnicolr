@@ -1,18 +1,18 @@
 [build-system]
-requires = ["uv_build>=0.12.5,<0.13"]
+requires = ["uv_build>=0.12.5,<0.14"]
 build-backend = "uv_build"
 
 [project]
 name = "ethnicolr"
-version = "2.0.0"
-description = "Name-pattern estimates with calibrated probabilities and explicit abstention"
+version = "2.1.1"
+description = "Estimate race and ethnicity patterns associated with names in Python, using Census, voter-file and Wikipedia models"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 license = "MIT"
 license-files = ["LICENSE"]
 
 authors = [
-  { name = "Gaurav Sood", email = "contact@gsood.com" },
+  { name = "Gaurav Sood" },
   { name = "Suriyan Laohaprapanon", email = "suriyant@gmail.com" },
 ]
 
@@ -34,26 +34,26 @@ classifiers = [
   "Topic :: Utilities",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
 ]
 
 dependencies = [
-  "pandas>=2.2.0",
-  "numpy>=1.26.0",
-  "click>=8.0.0",
+  "pandas>=2.2.3",
+  "numpy>=2.1.0",
+  "click>=8.4.2",
   "huggingface_hub>=1.27.0",
   "pyarrow>=25.0.0",
-  "torch>=2.0.0",
-  "pratfall>=0.1.0",
+  "torch>=2.5.0",
+  "pratfall>=0.2.0",
 ]
 
 [project.urls]
 "Homepage" = "https://github.com/appeler/ethnicolr"
-"Bug Reports" = "https://github.com/appeler/ethnicolr/issues"
+Issues = "https://github.com/appeler/ethnicolr/issues"
 "Documentation" = "https://appeler.github.io/ethnicolr/"
 "Source Code" = "https://github.com/appeler/ethnicolr"
+Changelog = "https://github.com/appeler/ethnicolr/blob/master/CHANGELOG.md"
 
 [project.scripts]
 ethnicolr = "ethnicolr.cli:cli"
@@ -92,9 +92,6 @@ training = [
 
 [tool.uv]
 
-[tool.uv.sources]
-pratfall = { git = "https://github.com/gojiplus/pratfall", rev = "main" }
-
 [tool.uv.build-backend]
 module-root = ""
 source-exclude = [
@@ -105,7 +102,7 @@ source-exclude = [
 
 [tool.ruff]
 line-length = 88
-target-version = "py312"
+target-version = "py313"
 exclude = [
   ".git",
   "__pycache__",
@@ -222,18 +219,6 @@ builtin = "clear,rare,en-GB_to_en-US"
 # files -- there are no misspellings in the source. Auto-"correcting" a name
 # would also silently corrupt the data these models are trained on.
 skip = "*.csv,*.csv.gz,*.parquet,*.joblib,*.h5,*.keras,./ethnicolr/data,./ethnicolr/models,./scripts/data-acquisition/source-tables,uv.lock"
-
-[tool.preen]
-# API bases and RDF namespace URIs that are alive but answer 404 to the bare
-# GET the links check sends. Schemeless on purpose: with a scheme the check's
-# URL extractor reads the patterns themselves as links.
-link_ignore = [
-  'dataverse\.harvard\.edu/api/access/datafile',
-  'www\.wikidata\.org/prop/direct/',
-  'qlever\.dev/api/wikidata',
-  # Alive, but census.gov's CDN intermittently answers 404 to CI runners.
-  'www\.census\.gov/topics/population/genealogy',
-]
 
 [tool.pydoclint]
 style = "google"

@@ -1,4 +1,4 @@
-# ethnicolr
+# ethnicolr: race and ethnicity patterns in names, from Census, voter-file and Wikipedia data
 
 [![CI](https://github.com/appeler/ethnicolr/actions/workflows/ci.yml/badge.svg)](https://github.com/appeler/ethnicolr/actions/workflows/ci.yml)
 [![PyPI version](https://img.shields.io/pypi/v/ethnicolr.svg)](https://pypi.org/project/ethnicolr/)
@@ -18,7 +18,7 @@ access to services.
 
 ## Install
 
-Ethnicolr supports Python 3.11 through 3.14.
+Ethnicolr requires Python 3.13 or later. CI tests Python 3.13 and 3.14.
 
 ```bash
 pip install ethnicolr
@@ -33,6 +33,28 @@ or `ETHNICOLR_MODEL_DIR` to use a local mirror of the model repository. Exact
 Census and voter-file lookup tables remain in the wheel.
 
 ## Quick start
+
+### Look up U.S. Census surnames offline
+
+To check how many surnames in a dataset appear in the 2020 Census table,
+use the bundled lookup. It works without downloading model weights.
+
+```python
+import pandas as pd
+
+from ethnicolr import lookup_census_surname
+
+names = pd.DataFrame({"surname": ["Smith", "Garcia", "Examplezzzzz"]})
+rows = lookup_census_surname(names, surname_column="surname", year=2020)
+print(rows["scored"].tolist())
+# [True, True, False]
+```
+
+The third surname is invented to show a missing match. Keep these rows when
+reporting coverage. A match gives you proportions for a surname in the
+reference population. It cannot establish an individual's identity.
+
+### Combine first and last names
 
 ```python
 import pandas as pd
@@ -70,6 +92,27 @@ print(
 The returned data retains the input columns, adds the full target-specific
 probability distribution, and appends the shared inference fields described
 below.
+
+## Report an unexpected result
+
+In the same Python session, describe what went wrong. Leave out people's
+names and any other identifying details.
+
+```python
+import ethnicolr
+
+ethnicolr.feedback("Every prediction was zero.")
+```
+
+In a terminal, review the draft, including recent calls, column names,
+table dimensions, and software versions. You can edit, save, or quit.
+Opening the draft sends it to GitHub. Click **Submit** to publish an
+unlabeled issue on the [public tracker](https://github.com/appeler/ethnicolr/issues).
+Anyone can read the issue. Maintainers can classify it there.
+
+Without an interactive terminal, `feedback` simply returns the report.
+Use `report = ethnicolr.feedback("Every prediction was zero.")` and
+`print(report.to_markdown())` to inspect it locally.
 
 ## Public API
 
@@ -134,7 +177,7 @@ inputs with no learned features abstain. Their target probabilities and labels
 remain missing. Ethnicolr does not silently map unsupported inputs to a default
 class distribution.
 
-See the [inference contract](docs/source/inference_contract.md) for invariants
+See the [inference contract](https://appeler.github.io/ethnicolr/inference_contract.html) for invariants
 and the shared abstention vocabulary.
 
 ## Uncertainty and calibration
@@ -148,10 +191,10 @@ Ethnicolr distinguishes three different operations:
 3. Conformal prediction sets target marginal coverage for names exchangeable
    with a model's calibration data.
 
-The [statistical principles](docs/source/statistical_principles.md) explain
+The [statistical principles](https://appeler.github.io/ethnicolr/statistical_principles.html) explain
 calibration, target-prior adjustment, conformal sets, evaluation weighting,
 and the first-name/last-name independence assumption. The
-[model cards](docs/source/model_cards.md) report model-specific evidence.
+[model cards](https://appeler.github.io/ethnicolr/model_cards.html) report model-specific evidence.
 
 ## Current model evidence
 
@@ -250,9 +293,9 @@ make build
 
 The full documentation includes:
 
-- [inference result contract](docs/source/inference_contract.md)
-- [statistical principles](docs/source/statistical_principles.md)
-- [model cards and reliability diagrams](docs/source/model_cards.md)
+- [inference result contract](https://appeler.github.io/ethnicolr/inference_contract.html)
+- [statistical principles](https://appeler.github.io/ethnicolr/statistical_principles.html)
+- [model cards and reliability diagrams](https://appeler.github.io/ethnicolr/model_cards.html)
 
 The Sphinx site includes this README directly so installation and API examples
 have one maintained source.
@@ -267,9 +310,16 @@ are welcome. Participants must follow the
 
 Ethnicolr is released under the [MIT License](https://opensource.org/license/mit).
 
-## Related packages
+<!-- adjacent:start -->
 
-- [ethnicolr2](https://github.com/appeler/ethnicolr2)
-- [naampy](https://github.com/appeler/naampy)
-- [nc_race_ethnicity](https://github.com/appeler/nc_race_ethnicity)
-- [parsernaam](https://github.com/appeler/parsernaam)
+## 🔗 Adjacent Repositories
+
+- [appeler/ethnicolr2](https://github.com/appeler/ethnicolr2) — Maintenance-only preservation of legacy name-based race and ethnicity models. Use appeler/ethnicolr for new projects.
+- [appeler/ethnicolor](https://github.com/appeler/ethnicolor) — Race and Ethnicity based on name using data from census, voter reg. files, etc.
+- [appeler/naampy](https://github.com/appeler/naampy) — Infer Sociodemographic Characteristics from Names Using Indian Electoral Rolls
+- [appeler/instate](https://github.com/appeler/instate) — instate: predict the state of residence from last name using the indian electoral rolls
+- [appeler/pranaam](https://github.com/appeler/pranaam) — pranaam: predict religion based on name
+
+_Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
+
+<!-- adjacent:end -->

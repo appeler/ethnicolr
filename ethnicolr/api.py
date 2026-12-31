@@ -13,15 +13,11 @@ from .florida_voter import (
 from .florida_voter import (
     estimate_florida_voter_surname as _estimate_florida_voter_surname,
 )
-from .name_dictionaries import (
-    estimate_census_full_name as _estimate_census_full_name,
-)
+from .name_dictionaries import estimate_census_full_name as _estimate_census_full_name
 from .name_dictionaries import (
     estimate_voter_file_full_name as _estimate_voter_file_full_name,
 )
-from .name_dictionaries import (
-    lookup_census_first_name as _lookup_census_first_name,
-)
+from .name_dictionaries import lookup_census_first_name as _lookup_census_first_name
 from .north_carolina_voter_full_name import (
     estimate_north_carolina_voter_full_name as _estimate_north_carolina_full_name,
 )
@@ -29,9 +25,7 @@ from .wikipedia_full_name import (
     estimate_wikipedia_full_name as _estimate_wikipedia_full_name,
 )
 from .wikipedia_origin import estimate_wikipedia_origin as _estimate_wikipedia_origin
-from .wikipedia_surname import (
-    estimate_wikipedia_surname as _estimate_wikipedia_surname,
-)
+from .wikipedia_surname import estimate_wikipedia_surname as _estimate_wikipedia_surname
 
 if TYPE_CHECKING:
     import pandas as pd

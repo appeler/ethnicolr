@@ -196,6 +196,27 @@ def test_inference_contract_rejects_contradictory_status() -> None:
         )
 
 
+@pytest.mark.parametrize("columns", [["white"], ["race", "race", "white"]])
+def test_inference_contract_requires_one_label_column(columns) -> None:
+    result = pd.DataFrame([["white"] * (len(columns) - 1) + [0.8]], columns=columns)
+
+    with pytest.raises(ValueError, match="must contain one 'race' column"):
+        add_inference_metadata(
+            result,
+            target="race-ethnicity",
+            input_scope="last-name",
+            scored=np.array([True]),
+            script_supported=np.array([True]),
+            abstained=np.array([False]),
+            abstention_reasons=np.array([None], dtype=object),
+            label_column="race",
+            model_id="test",
+            model_revision="sha256:test",
+            reference_population="test",
+            calibration_status="test",
+        )
+
+
 def test_artifact_revision_covers_the_full_bundle(tmp_path) -> None:
     weights = tmp_path / "weights.pt"
     vocab = tmp_path / "vocab.csv"
@@ -207,3 +228,26 @@ def test_artifact_revision_covers_the_full_bundle(tmp_path) -> None:
     vocab.write_bytes(b"vocab-v2")
 
     assert artifact_revision(weights, vocab) != first
+
+
+def test_mc_dropout_leaves_the_shared_model_in_eval_mode() -> None:
+    # Other threads predict with the cached model while dropout samples run.
+    from ethnicolr.neural_name_model import NeuralNameModel
+
+    data = pd.DataFrame({"last": ["Smith"]})
+    estimate_wikipedia_surname(data, "last")
+    models = [r["model"] for r in NeuralNameModel._model_cache.values()]
+    seen: list[bool] = []
+    handles = [
+        m.lstm.register_forward_pre_hook(
+            lambda *_: seen.append(any(m.training for m in models))
+        )
+        for m in models
+    ]
+    try:
+        estimate_wikipedia_surname(data, "last", uncertainty_level=0.9, mc_iterations=3)
+    finally:
+        for handle in handles:
+            handle.remove()
+    assert seen
+    assert not any(seen)

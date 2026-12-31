@@ -7,6 +7,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Review unexpected results with `ethnicolr.feedback(message)` and open a
+  draft on the public GitHub issue tracker. Unexpected internal errors
+  also print links to search for or report a bug.
+
+## [2.1.1] - 2026-12-19
+
+### Changed
+
+- PyPI metadata describes the package by its task, labels the issue tracker
+  link `Issues` (was `Bug Reports`), and adds a changelog link.
+- Internal: the full-name estimator's dictionary step is one shared helper
+  instead of two copies. Estimates are unchanged from 2.1.0.
+
+### Fixed
+
+- Scoring one name with a model no longer fails on Apple Silicon with
+  torch 2.16 ("could not create a primitive"). torch 2.16 sends CPU LSTMs
+  through oneDNN, which fails on a batch of one
+  ([pytorch#210121](https://github.com/pytorch/pytorch/issues/210121)); a single row is
+  now scored as two copies, which avoids that kernel without touching torch's
+  process-wide backend settings. Only the LSTM sees the copy, so seeded
+  MC-dropout estimates match 2.1.0 to within float rounding (about 1e-7).
+- MC-dropout uncertainty estimates run on a private copy of the model. They
+  used to switch the shared cached model into training mode, so an ordinary
+  prediction made by another thread at the same time also got dropout (a
+  1.6-point change in one test).
+
+## [2.1.0] - 2026-12-02
+
+### Fixed
+- Coverage and mean set size now describe the same prediction sets. Evaluation
+  previously counted a miss when the observed label pushed cumulative
+  probability past the cutoff, even though inference included that label.
+  For the Florida surname model at the 90% target, held-out coverage was
+  97.937%. Version 2.0.0 reported 89.987%. The nine models keep the same
+  weights, temperatures, and cutoffs. Their reported bundle revisions change
+  because those revisions include the corrected statistics.
+
+### Installation
+- Python 3.13 or later is required. Version 2.0.0 remains available for Python
+  3.11 and 3.12. The release supports pandas 3.1.
+
+### Changed
+- `lookup_census_first_name` now rejects an `uncertainty_level` outside (0, 1)
+  with "uncertainty_level must be strictly between 0 and 1", the message the
+  other estimators already use.
+
 ## [2.0.0] - 2026-08-17
 
 ### Fixed

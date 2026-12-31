@@ -1,8 +1,10 @@
 import io
+from urllib.parse import parse_qs, urlsplit
 
 import pandas as pd
 import pytest
 
+import ethnicolr
 import ethnicolr.api as api
 from ethnicolr._reporting import reporter
 
@@ -49,3 +51,34 @@ def test_internal_error_emits_scrubbed_url_without_raw_names(monkeypatch):
     data_ctx = reporter.last_report.breadcrumbs[0]["context"]["data"]
     assert data_ctx["shape"] == [2, 1]
     assert data_ctx["na_counts"] == {"surname": 1}
+
+
+def test_feedback_previews_recent_lookup_and_opens_unlabeled_issue(monkeypatch):
+    reporter.clear_crumbs()
+    preview = io.StringIO()
+    opened = []
+    monkeypatch.setattr(reporter, "_stream", preview)
+    monkeypatch.setattr("sys.stdin.isatty", lambda: True)
+    monkeypatch.setattr("webbrowser.open", opened.append)
+
+    def choose_open(prompt):
+        assert "Every row was a miss." in preview.getvalue()
+        assert not opened
+        return "o"
+
+    monkeypatch.setattr("builtins.input", choose_open)
+    data = pd.DataFrame({"surname": ["SecretVoterSurname"]})
+    ethnicolr.lookup_census_surname(data, "surname", year=2020)
+    report = ethnicolr.feedback("Every row was a miss.")
+
+    (url,) = opened
+    draft = urlsplit(url)
+    assert draft.scheme == "https"
+    assert draft.netloc == "github.com"
+    assert draft.path == "/appeler/ethnicolr/issues/new"
+    params = parse_qs(draft.query, keep_blank_values=True)
+    assert "labels" not in params
+    assert "Every row was a miss." in params["body"][0]
+    assert "lookup_census_surname" in params["body"][0]
+    assert "SecretVoterSurname" not in params["body"][0]
+    assert report.breadcrumbs[-1]["context"]["data"]["shape"] == [1, 1]

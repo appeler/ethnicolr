@@ -4,6 +4,7 @@ on:
   push:
     branches: [master]
   pull_request:
+  workflow_dispatch:
   schedule:
     - cron: "17 6 * * 1"  # weekly: surface ecosystem drift on quiet repos
 
@@ -18,6 +19,7 @@ jobs:
   ci:
     uses: gojiplus/py-canon/.github/workflows/reusable-ci.yml@v1
     with:
+      run-lower-bounds: true
       wheel-import: ethnicolr
       coverage-floor: 76
       run-preen: true

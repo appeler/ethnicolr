@@ -83,7 +83,17 @@ class CharacterNgramLSTM(nn.Module):
     def forward(self, input_sequences: torch.Tensor) -> torch.Tensor:
         """Return category logits for a batch of encoded name sequences."""
         embedded = self.embedding(input_sequences)
-        _, (hidden, _) = self.lstm(embedded)
+        if embedded.shape[0] == 1:
+            # torch 2.16 on Apple Silicon runs CPU LSTMs through oneDNN, which
+            # fails on a batch of one with gradients off ("could not create a
+            # primitive"; https://github.com/pytorch/pytorch/issues/210121).
+            # Two copies of the row avoid that kernel without touching torch's
+            # process-wide backend flags. Only the LSTM sees the copy, so
+            # dropout draws the same random numbers as for one row.
+            _, (hidden, _) = self.lstm(embedded.expand(2, -1, -1))
+            hidden = hidden[:, :1]
+        else:
+            _, (hidden, _) = self.lstm(embedded)
         hidden = self.dropout(hidden.squeeze(0))
         return self.output_layer(hidden)
 

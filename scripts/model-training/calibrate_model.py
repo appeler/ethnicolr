@@ -53,6 +53,7 @@ from train_name_lstm import (  # noqa: E402
 from ethnicolr.model_metadata import load_class_labels, load_vocabulary  # noqa: E402
 from ethnicolr.neural_name_model import NeuralNameModel  # noqa: E402
 from ethnicolr.torch_utils import (  # noqa: E402
+    build_conformal_prediction_sets,
     load_character_ngram_model,
     pad_name_sequences,
 )
@@ -214,25 +215,27 @@ def adaptive_prediction_scores(
     ]
 
 
-def adaptive_prediction_set_sizes(
-    category_probabilities: np.ndarray, conformal_quantile: float
-) -> np.ndarray:
-    sorted_probabilities = -np.sort(-category_probabilities, axis=1)
-    cumulative_probabilities = np.cumsum(sorted_probabilities, axis=1)
-    return (cumulative_probabilities < conformal_quantile).sum(axis=1) + 1
-
-
-def empirical_prediction_set_coverage(
+def evaluate_prediction_sets(
     category_probabilities: np.ndarray,
+    categories: list[str],
     observed_categories: np.ndarray,
     row_weights: np.ndarray,
     conformal_quantile: float,
-) -> float:
-    covered = (
-        adaptive_prediction_scores(category_probabilities, observed_categories)
-        <= conformal_quantile
+) -> tuple[float, float]:
+    """Measure weighted coverage and mean size of the sets built at inference."""
+    prediction_sets = build_conformal_prediction_sets(
+        category_probabilities.astype(float, copy=False), categories, conformal_quantile
     )
-    return float(np.average(covered, weights=row_weights))
+    covered = [
+        categories[index] in prediction_set
+        for index, prediction_set in zip(
+            observed_categories, prediction_sets, strict=True
+        )
+    ]
+    sizes = [len(prediction_set) for prediction_set in prediction_sets]
+    return float(np.average(covered, weights=row_weights)), float(
+        np.average(sizes, weights=row_weights)
+    )
 
 
 def top_k_accuracy(
@@ -533,26 +536,18 @@ def main() -> None:
         observed_categories[evaluation_rows],
         row_weights[evaluation_rows],
     )
-    empirical_coverages = {
-        coverage_level: empirical_prediction_set_coverage(
-            calibrated_probabilities[evaluation_rows],
-            observed_categories[evaluation_rows],
-            row_weights[evaluation_rows],
-            conformal_quantile,
-        )
-        for coverage_level, conformal_quantile in conformal_quantiles.items()
-    }
-    mean_prediction_set_sizes = {
-        coverage_level: float(
-            np.average(
-                adaptive_prediction_set_sizes(
-                    calibrated_probabilities[evaluation_rows], conformal_quantile
-                ),
-                weights=row_weights[evaluation_rows],
+    empirical_coverages = {}
+    mean_prediction_set_sizes = {}
+    for level, quantile in conformal_quantiles.items():
+        empirical_coverages[level], mean_prediction_set_sizes[level] = (
+            evaluate_prediction_sets(
+                calibrated_probabilities[evaluation_rows],
+                calibration_context.categories,
+                observed_categories[evaluation_rows],
+                row_weights[evaluation_rows],
+                quantile,
             )
         )
-        for coverage_level, conformal_quantile in conformal_quantiles.items()
-    }
 
     model_statistics = {
         "model": calibration_context.model_id,

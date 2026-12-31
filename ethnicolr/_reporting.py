@@ -1,4 +1,4 @@
-"""Internal crash-reporting configuration powered by pratfall."""
+"""Shared crash and feedback reporting configuration powered by pratfall."""
 
 from __future__ import annotations
 
