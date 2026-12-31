@@ -18,6 +18,8 @@ from urllib.parse import urlsplit
 from pratfall import Reporter
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from pratfall import CrashReport
 
 _ENDPOINT = "https://ethnicolr-crashes.soodoku.workers.dev/v1/ethnicolr"
@@ -193,3 +195,17 @@ reporter = _Reporter(
     ),
     only_internal_frames=True,
 )
+
+
+def guard[**P, R](fn: Callable[P, R]) -> Callable[P, R]:
+    """Preserve the inference signature across Pratfall's dual-use decorator."""
+    return reporter.guard(fn)
+
+
+def record_call(operation: str, data: object, **options: object) -> None:
+    """Keep diagnostics optional even when profiling or path scrubbing fails."""
+    try:
+        reporter.crumb(operation, data=reporter.profile(data), **options)
+    except Exception:
+        # A missing home directory can break path scrubbing on batch workers.
+        return

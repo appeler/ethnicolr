@@ -263,3 +263,16 @@ def test_external_errors_and_user_input_do_not_count(monkeypatch, counter):
     with pytest.raises(RuntimeError, match="external"):
         ethnicolr.lookup_census_surname(data, "surname")
     counter.assert_not_called()
+
+
+def test_no_home_directory_does_not_break_lookup(monkeypatch, counter):
+    data = pd.DataFrame({"surname": ["Smith", None]})
+    expected = ethnicolr.lookup_census_surname(data, "surname")
+
+    def no_home():
+        raise RuntimeError("Could not determine home directory.")
+
+    monkeypatch.setattr("pathlib.Path.home", no_home)
+    actual = ethnicolr.lookup_census_surname(data, "surname")
+    pd.testing.assert_frame_equal(actual, expected, check_exact=True)
+    counter.assert_not_called()
