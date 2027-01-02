@@ -1,10 +1,13 @@
 """Tests for pinned Hugging Face model resolution."""
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from ethnicolr import model_artifacts
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_local_model_directory_override(tmp_path: Path, monkeypatch) -> None:

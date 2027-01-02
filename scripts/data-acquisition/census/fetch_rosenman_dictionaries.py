@@ -24,10 +24,13 @@ Usage:
 import json
 import subprocess
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
-import pandas as pd
 import pyreadr
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 BASE = "https://dataverse.harvard.edu/api/access/datafile"
 FILES = {

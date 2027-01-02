@@ -1,6 +1,6 @@
 """Tests for schema-validated runtime tables."""
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pandas as pd
 import pyarrow as pa
@@ -20,6 +20,9 @@ from ethnicolr.runtime_tables import (
     RACE_PERCENTAGE_COLUMNS,
     read_runtime_table,
 )
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 @pytest.mark.parametrize("path", CENSUS_SURNAME_FILES.values())

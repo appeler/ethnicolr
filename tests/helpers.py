@@ -2,8 +2,12 @@
 Shared helper functions for ethnicolr tests.
 """
 
+from typing import TYPE_CHECKING
+
 import numpy as np
-import pandas as pd
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 
 def validate_probabilities_sum_to_one(

@@ -63,7 +63,7 @@ def _setting() -> tuple[str, str]:
         return ("always" if override == "always" else "off", "environment")
     try:
         consent = json.loads(_config_path().read_text(encoding="utf-8"))
-    except (OSError, ValueError, RuntimeError):
+    except OSError, ValueError, RuntimeError:
         return "off", "default"
     if consent == _consent() and type(consent["schema"]) is int:
         return "always", "config"
@@ -97,7 +97,7 @@ def _send(event: dict[str, str | int]) -> bool:
                 {"Content-Type": "application/json"},
             )
             return connection.getresponse().status == 204
-    except (HTTPException, OSError):
+    except HTTPException, OSError:
         return False
 
 
