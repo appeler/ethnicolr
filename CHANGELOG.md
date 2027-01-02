@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2027-01-02
+
+- Require Python 3.14 or later. Users of earlier Python versions can stay on 2.2.0.
+- Require pandas 2.3.3, NumPy 2.3.2 and torch 2.9 or later.
+
 ## [2.2.0] - 2026-12-30
 
 ### Added
