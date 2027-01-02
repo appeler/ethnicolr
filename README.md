@@ -18,7 +18,7 @@ access to services.
 
 ## Install
 
-Ethnicolr requires Python 3.13 or later. CI tests Python 3.13 and 3.14.
+Ethnicolr requires Python 3.14 or later. CI tests Python 3.14 and 3.15.
 
 ```bash
 pip install ethnicolr

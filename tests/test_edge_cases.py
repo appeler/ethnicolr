@@ -402,7 +402,7 @@ class TestDataTypeEdgeCases:
         try:
             result = estimate_census_surname(list_df, "last", year=2010)
             assert len(result) == 2
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             # Also acceptable to raise an error for this edge case
             pass
 

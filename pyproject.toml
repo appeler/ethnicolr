@@ -7,7 +7,7 @@ name = "ethnicolr"
 version = "2.2.0"
 description = "Estimate race and ethnicity patterns associated with names in Python, using Census, voter-file and Wikipedia models"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 license = "MIT"
 license-files = ["LICENSE"]
 
@@ -34,17 +34,17 @@ classifiers = [
   "Topic :: Utilities",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
 
 dependencies = [
-  "pandas>=2.2.3",
-  "numpy>=2.1.0",
+  "pandas>=2.3.3",
+  "numpy>=2.3.2",
   "click>=8.4.2",
   "huggingface_hub>=1.27.0",
   "pyarrow>=25.0.0",
-  "torch>=2.5.0",
+  "torch>=2.9.0",
   "pratfall>=0.2.0",
 ]
 
@@ -102,7 +102,7 @@ source-exclude = [
 
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 exclude = [
   ".git",
   "__pycache__",

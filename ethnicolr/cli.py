@@ -4,8 +4,8 @@ Provides user-friendly commands for race/ethnicity estimation with improved
 help, progress indicators, and better error handling.
 """
 
-from collections.abc import Callable, Sequence
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import click
 import pandas as pd
@@ -15,6 +15,9 @@ from .api import (
     estimate_florida_voter_surname,
     estimate_wikipedia_surname,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Sequence
 
 CLI_MODEL_CATALOG = {
     "census-surname": {

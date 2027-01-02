@@ -19,6 +19,7 @@ jobs:
   ci:
     uses: gojiplus/py-canon/.github/workflows/reusable-ci.yml@v1
     with:
+      python-versions: '["3.14", "3.15"]'
       run-lower-bounds: true
       wheel-import: ethnicolr
       coverage-floor: 76
